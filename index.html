@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceviche Frutos del Mar | Pescadería y Mariscos Premium</title>
+  <!-- Google Fonts: Poppins para un diseño moderno y limpio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y DISEÑO DEL SISTEMA (CSS VARIABLES)
+       ========================================================================== */
+    :root {
+      --primary: #0284c7;        /* Azul océano vibrante */
+      --primary-hover: #0369a1;  /* Azul oscuro */
+      --accent: #f97316;         /* Naranja coral de alta conversión */
+      --accent-hover: #ea580c;   /* Coral hover */
+      --dark: #0f172a;           /* Gris pizarra profundo para tipografía */
+      --light: #f8fafc;          /* Fondo suave */
+      --white: #ffffff;
+      --gray: #64748b;           /* Gris de apoyo */
+      --success: #22c55e;        /* Verde WhatsApp / Online */
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       2. REINICIO DE ESTILOS Y RESET GLOBAL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       3. COMPONENTES REUTILIZABLES Y NAVEGACIÓN
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      background-color: var(--white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .cart-trigger {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .cart-trigger:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .cart-count {
+      background-color: var(--accent);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (ZONA HERO - ATENCIÓN)
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 132, 199, 0.9) 100%), 
+                  url('https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 6rem 0;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      background-color: rgba(249, 115, 22, 0.2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      opacity: 0.9;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      backdrop-filter: blur(5px);
+    }
+
+    /* ==========================================================================
+       5. CATÁLOGO DE PRODUCTOS
+       ========================================================================== */
+    .catalog {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 1rem;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .grid-catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      height: 220px;
+      background-color: #f1f5f9;
+      overflow: hidden;
+    }
+
+    .product-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-img-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .product-content {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-description {
+      font-size: 0.875rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .btn-add {
+      background-color: var(--accent);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .btn-add:hover {
+      background-color: var(--accent-hover);
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       6. CARRO COMPRA LATERAL (SHOPPING DRAWER)
+       ========================================================================== */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 450px;
+      height: 100vh;
+      background-color: var(--white);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+      z-index: 100;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.active {
+      right: 0;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(15, 23, 42, 0.6);
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .cart-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .btn-close-cart {
+      background: none;
+      border: none;
+      font-size: 1.75rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: var(--transition);
+    }
+
+    .btn-close-cart:hover {
+      color: var(--dark);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--gray);
+      margin-top: 3rem;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #f1f5f9;
+      align-items: center;
+    }
+
+    .cart-item-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 8px;
+      object-fit: cover;
+      background-color: #f1f5f9;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-qty {
+      background-color: #f1f5f9;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .btn-qty:hover {
+      background-color: #e2e8f0;
+    }
+
+    .qty-display {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-size: 0.85rem;
+      margin-left: auto;
+      transition: var(--transition);
+    }
+
+    .btn-remove:hover {
+      text-decoration: underline;
+    }
+
+    .cart-footer {
+      padding: 1.5rem;
+      border-top: 1px solid #e2e8f0;
+      background-color: #fafafa;
+    }
+
+    .cart-totals {
+      margin-bottom: 1.5rem;
+    }
+
+    .cart-totals-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .cart-totals-row.total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background-color: var(--success);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+      transition: var(--transition);
+    }
+
+    .btn-checkout:hover {
+      background-color: #16a34a;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       7. BOTÓN FLOTANTE WHATSAPP (CON BADGE ONLINE DINÁMICO)
+       ========================================================================== */
+    .whatsapp-floater {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      background-color: var(--white);
+      padding: 0.5rem 1.25rem 0.5rem 0.5rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #e2e8f0;
+      transition: var(--transition);
+    }
+
+    .whatsapp-floater:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .whatsapp-icon-circle {
+      width: 50px;
+      height: 50px;
+      background-color: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.5rem;
+      position: relative;
+    }
+
+    /* Punto indicador de disponibilidad (badge online) */
+    .online-indicator {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      background-color: var(--success);
+      border: 2px solid var(--white);
+      border-radius: 50%;
+    }
+
+    .online-indicator::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--success);
+      opacity: 0;
+      animation: pulse 1.8s infinite;
+    }
+
+    .whatsapp-floater-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .whatsapp-floater-text span:first-child {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .whatsapp-floater-text span:last-child {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       8. SECCIÓN: POR QUÉ ELEGIRNOS Y RECOMENDACIONES
+       ========================================================================== */
+    .benefits {
+      background-color: var(--white);
+      padding: 5rem 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .benefit-card {
+      text-align: center;
+      padding: 2rem;
+      border-radius: 12px;
+      background: var(--light);
+      transition: var(--transition);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--dark);
+    }
+
+    .benefit-card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* ==========================================================================
+       9. PIE DE PÁGINA (FOOTER)
+       ========================================================================== */
+    footer {
+      background-color: var(--dark);
+      color: var(--white);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background-color: var(--accent);
+    }
+
+    .footer-col p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       10. MEDIAS QUERIES (RESPONSIVE)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .hero p {
+        font-size: 1.1rem;
+      }
+      .whatsapp-floater-text {
+        display: none; /* Simplifica flotante en móviles */
+      }
+      .whatsapp-floater {
+        padding: 0.5rem;
+        border-radius: 50%;
+        bottom: 1.5rem;
+        right: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       CABECERA Y CONTROL DE NAVEGACIÓN
+       ========================================== -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        Ceviche<span>FrutosDelMar</span>
+      </a>
+      <button class="cart-trigger" id="cartTrigger">
+        🛒 Carrito 
+        <span class="cart-count" id="cartBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HERO SECTION (ATENCIÓN)
+       ========================================== -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-tag">Pescados & Mariscos Premium</span>
+      <h1>Auténtico Ceviche y Sazón Marina Directo a tu Mesa</h1>
+      <p>Disfruta de la frescura inigualable de los mejores frutos del mar, preparados al momento con ingredientes seleccionados de alta calidad.</p>
+      
+      <div class="hero-info">
+        <div class="info-item">
+          📍 Av. Paragua #3750
+        </div>
+        <div class="info-item">
+          🛵 Solo Envío a Domicilio
+        </div>
+        <div class="info-item">
+          ⚡ Pedido Rápido por WhatsApp
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECCIÓN DE BENEFICIOS (INTERÉS / DESEO)
+       ========================================== -->
+  <section class="benefits">
+    <div class="container">
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">🐟</span>
+          <h3>Pesca del Día</h3>
+          <p>Seleccionamos meticulosamente el pescado y marisco diariamente para garantizar una frescura inigualable en cada porción.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🍋</span>
+          <h3>Limón y Sabor Auténtico</h3>
+          <p>El balance perfecto de acidez, picor y sazón limeña tradicional en todos nuestros platos.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">🛵</span>
+          <h3>Envío Seguro y Rápido</h3>
+          <p>Empacado herméticamente para preservar la cadena de frío y temperatura ideal hasta tu puerta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CATÁLOGO DE PRODUCTOS (ACCIÓN)
+       ========================================== -->
+  <section class="catalog" id="menu-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nuestro Menú de Especialidades</h2>
+      </div>
+
+      <div class="grid-catalog" id="catalogGrid">
+        <!-- Generado de forma dinámica con JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CARRITO COMPRA LATERAL INTERACTIVO (DRAWER)
+       ========================================== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Tu Pedido Especial</h3>
+      <button class="btn-close-cart" id="btnCloseCart">&times;</button>
+    </div>
+
+    <!-- Lista de Productos en el Carrito -->
+    <div class="cart-items" id="cartItemsContainer">
+      <!-- Se llena dinámicamente -->
+    </div>
+
+    <!-- Totales y CTA de WhatsApp -->
+    <div class="cart-footer">
+      <div class="cart-totals">
+        <div class="cart-totals-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">0.00 Bs</span>
+        </div>
+        <div class="cart-totals-row">
+          <span>Envío</span>
+          <span>A cotizar por zona</span>
+        </div>
+        <div class="cart-totals-row total">
+          <span>Total estimado</span>
+          <span id="cartTotal">0.00 Bs</span>
+        </div>
+      </div>
+
+      <button class="btn-checkout" id="btnCheckout">
+        <span>Pedir por WhatsApp</span> 📲
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       BOTÓN FLOTANTE WHATSAPP CON BADGE ONLINE
+       ========================================== -->
+  <a href="https://wa.me/59162104654?text=Hola!%20Me%20gustar%C3%ADa%20consultar%20el%20menú%20del%20día." class="whatsapp-floater" target="_blank" rel="noopener noreferrer">
+    <div class="whatsapp-icon-circle">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" fill="#22c55e" stroke="#22c55e"/></svg>
+      <span class="online-indicator"></span>
+    </div>
+    <div class="whatsapp-floater-text">
+      <span>Estamos</span>
+      <span>¡Online ahora!</span>
+    </div>
+  </a>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Ceviche Frutos del Mar</h4>
+          <p>Pasión por la comida marina fresca. Llevamos el mejor sabor del mar directo a la comodidad de tu hogar.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Horario y Envíos</h4>
+          <ul>
+            <li>Lunes a Domingo: 11:00 AM - 4:00 PM</li>
+            <li>Envíos rápidos a domicilio</li>
+            <li>Soporte y atención inmediata vía WhatsApp</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p>📍 Dirección: Av. Paragua #3750</p>
+          <p>📞 WhatsApp: +591 62104654</p>
+          <p>🛵 Cobertura en toda la zona local</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ceviche Frutos del Mar. Todos los derechos reservados.</p>
+        <p>Desarrollado para máxima conversión</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT FUNCIONAL NATIVO
+       ========================================== -->
+  <script>
+    // 1. Catálogo de productos configurado
+    const products = [
+      {
+        id: 1,
+        title: "Ceviche de pescado",
+        description: "Clásico ceviche de pescado marinado en limón fresco, cebolla morada, camote y choclo.",
+        price: 90,
+        badge: "Especialidad",
+        img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        title: "Jalea limeña",
+        description: "Crujientes trozos de pescado y mariscos fritos, acompañados de salsa criolla y yuca.",
+        price: 115,
+        badge: "Para Compartir",
+        img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        title: "Arroz chaufa de marisco",
+        description: "Arroz frito al wok con abundantes mariscos seleccionados, cebollita china y tortilla de huevo.",
+        price: 105,
+        badge: "El Más Vendido",
+        img: "https://images.unsplash.com/photo-1603133872878-6855015e1721?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        title: "Parihuela especial",
+        description: "Concentrado y energizante caldo de mariscos y pescado con el toque secreto de la casa.",
+        price: 105,
+        badge: "Recomendado",
+        img: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        title: "Leche de tigre",
+        description: "Exquisito concentrado cítrico de ceviche, trozos de pescado y mariscos, servido bien frío.",
+        price: 65,
+        badge: "Clásico",
+        img: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    // Número del negocio
+    const whatsappNumber = "59162104654";
+
+    // Carrito de compras local
+    let cart = [];
+
+    // Selectores del DOM
+    const catalogGrid = document.getElementById("catalogGrid");
+    const cartTrigger = document.getElementById("cartTrigger");
+    const cartCloseBtn = document.getElementById("btnCloseCart");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartBadge = document.getElementById("cartBadge");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const cartTotal = document.getElementById("cartTotal");
+    const btnCheckout = document.getElementById("btnCheckout");
+
+    // Inicializar el Catálogo
+    function initCatalog() {
+      catalogGrid.innerHTML = products.map(product => `
+        <article class="product-card">
+          <div class="product-img-wrapper">
+            <span class="product-badge">${product.badge}</span>
+            <img src="${product.img}" alt="${product.title}" loading="lazy">
+          </div>
+          <div class="product-content">
+            <h3 class="product-title">${product.title}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-footer">
+              <span class="product-price">${product.price} Bs</span>
+              <button class="btn-add" onclick="addToCart(${product.id})">
+                Añadir ➕
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Toggle Carrito
+    function toggleCart() {
+      cartDrawer.classList.toggle("active");
+      cartOverlay.classList.toggle("active");
+    }
+
+    // Agregar al Carrito
+    window.addToCart = function(productId) {
+      const product = products.find(p => p.id === productId);
+      const existingProduct = cart.find(item => item.id === productId);
+
+      if (existingProduct) {
+        existingProduct.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      updateCart();
+      
+      // Abrir carrito de manera automática para acelerar conversión (Microinteracción intuitiva)
+      if (!cartDrawer.classList.contains("active")) {
+        toggleCart();
+      }
+    };
+
+    // Cambiar Cantidad
+    window.changeQty = function(productId, delta) {
+      const item = cart.find(item => item.id === productId);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter(item => item.id !== productId);
+        }
+        updateCart();
+      }
+    };
+
+    // Remover del Carrito
+    window.removeFromCart = function(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCart();
+    };
+
+    // Actualizar Estado del Carrito
+    function updateCart() {
+      // Contador badge
+      const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+      cartBadge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="cart-empty">
+            <p>Tu carrito de compras está vacío.</p>
+            <p style="margin-top:0.5rem;font-size:0.85rem;">¡Agrega deliciosas especialidades marinas!</p>
+          </div>
+        `;
+        cartSubtotal.textContent = "0.00 Bs";
+        cartTotal.textContent = "0.00 Bs";
+        return;
+      }
+
+      // Renderizar Ítems
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.title}" class="cart-item-img">
+          <div class="cart-item-details">
+            <h4 class="cart-item-title">${item.title}</h4>
+            <div class="cart-item-price">${item.price} Bs</div>
+            <div class="cart-item-controls">
+              <button class="btn-qty" onclick="changeQty(${item.id}, -1)">-</button>
+              <span class="qty-display">${item.quantity}</span>
+              <button class="btn-qty" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <button class="btn-remove" onclick="removeFromCart(${item.id})">Eliminar</button>
+        </div>
+      `).join("");
+
+      // Calcular Totales
+      const finalPrice = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      cartSubtotal.textContent = `${finalPrice}.00 Bs`;
+      cartTotal.textContent = `${finalPrice}.00 Bs`;
+    }
+
+    // Finalizar pedido y redirigir a WhatsApp
+    function handleCheckout() {
+      if (cart.length === 0) {
+        alert("Agrega productos al carrito antes de finalizar tu pedido.");
+        return;
+      }
+
+      // Formateo del Mensaje de WhatsApp estructurado y profesional
+      let message = `*NUEVO PEDIDO - CEVICHE FRUTOS DEL MAR* 🐟🦞\n`;
+      message += `------------------------------------------\n`;
+      
+      cart.forEach(item => {
+        const subtotal = item.price * item.quantity;
+        message += `• *${item.quantity}x* ${item.title} \n  └ Subtotal: ${subtotal} Bs\n`;
+      });
+
+      const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      
+      message += `------------------------------------------\n`;
+      message += `*Total estimado:* ${totalAmount} Bs\n\n`;
+      message += `📍 *Dirección de envío:* Av. Paragua #3750\n`;
+      message += `🛵 *Modalidad:* Solo envío a domicilio\n`;
+      message += `💬 _Por favor, indícame tu calle exacta y referencias adicionales para coordinar el envío._`;
+
+      // Codificar URI para WhatsApp
+      const encodedMessage = encodeURIComponent(message);
+      const waUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedMessage}`;
+
+      // Redirección
+      window.open(waUrl, "_blank");
+    }
+
+    // Listeners
+    cartTrigger.addEventListener("click", toggleCart);
+    cartCloseBtn.addEventListener("click", toggleCart);
+    cartOverlay.addEventListener("click", toggleCart);
+    btnCheckout.addEventListener("click", handleCheckout);
+
+    // Arrancar aplicación
+    initCatalog();
+    updateCart();
+  </script>
+</body>
+</html>
